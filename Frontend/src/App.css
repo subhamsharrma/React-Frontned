@@ -1,0 +1,120 @@
+:root {
+  --primary: #0f172a;
+  --accent: #38bdf8;
+  --text-main: #1e293b;
+  --bg-light: #f8fafc;
+  --nav-height: 70px;
+}
+
+/* 1. Global Reset - Fixes the 'stuck on left' issue */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Prevents side-scrolling */
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background-color: #ffffff;
+  line-height: 1.5;
+}
+
+/* 2. Layout Wrapper */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* 3. Navbar Fixes - Ensures black bar goes edge-to-edge */
+.navbar {
+  width: 100%;
+  background-color: var(--primary);
+  display: flex;
+  justify-content: center;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+}
+
+/* 4. Main Content - Centers everything in the middle */
+.main-content {
+  flex: 1; 
+  width: 100%;
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.hero {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 5. Modern Button */
+.cta-button {
+  margin-top: 2.5rem;
+  padding: 1rem 2.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  background: #1e293b;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+}
+
+/* 6. Footer Fixes - Clean & Centered */
+.footer {
+  width: 100%;
+  background-color: var(--bg-light);
+  padding: 3rem 1rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
