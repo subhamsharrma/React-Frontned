@@ -1,4 +1,4 @@
-function Card() {
+function Cart() {
     return (
         <div className="card">
             <h2>Card Title</h2>
@@ -7,4 +7,4 @@ function Card() {
     );
 }
 
-export default Card;
+export default Cart;

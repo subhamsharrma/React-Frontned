@@ -1,21 +1,35 @@
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import './App.css'
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Cart from "./Pages/Cart";
+import Home from "./Pages/Home";
+import "./App.css";
 
 function App() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:3000/products")
+      .then((res) => setProducts(res.data))
+      .catch((err) => console.error(err));
+  }, []);
+
   return (
     <div className="app-wrapper">
       <Navbar />
-      <main className="main-content">
-        <section className="hero">
-          <h1>Welcome to E-Commerce</h1>
-          <p>Discover our latest collections and exclusive deals.</p>
-          <button className="cta-button">Shop Now</button>
-        </section>
-      </main>
+
+      {/* ONLY pages go inside Routes */}
+      <Routes>
+        <Route path="/" element={<Home products={products} />} />
+        <Route path="/cart" element={<Cart />} />
+      </Routes>
+
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

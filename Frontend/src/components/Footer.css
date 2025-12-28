@@ -3,7 +3,7 @@
   width: 100%;
   background-color: var(--bg-light);
   padding: 3rem 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #134a91;
 }
 
 .footer-container {
@@ -13,6 +13,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  color: #e9ecf0;
 }
 
 .footer-links {
@@ -22,6 +23,6 @@
 
 .footer-links a {
   text-decoration: none;
-  color: #64748b;
+  color: #e9ecf0;
   font-size: 0.875rem;
 }

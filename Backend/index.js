@@ -1,13 +1,20 @@
+const express = require("express");
+const app = express();
 
-const express = require('express'); // Imports the express module
-const app = express(); // Creates an express application
-const port = 3000;
-
-app.get('/', (req, res) => {
-  res.send('Hello World! This is my backend.'); // Defines a route for the homepage
+// FETCHING DATA FROM API TO PRINT IN CONSOLE
+app.get("/products", (req, res) => {
+  fetch("https://fakestoreapi.com/products")
+    .then(response => response.json())
+    .then(data => {
+      const prices = data.map(p => p.price); // 👈 ONLY PRICE
+      res.json(prices);
+    })
+    .catch(error =>
+      res.status(500).json({ error: "Error fetching products" })
+    );
 });
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}/`); // Starts the server and listens for requests
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
-
